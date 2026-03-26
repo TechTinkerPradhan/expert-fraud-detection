@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  kive:
+    image: unsloth/unsloth
+    container_name: kive-fraud-detection
+    volumes:
+      - .:/workspace/work
+    working_dir: /workspace/work
+    env_file:
+      - .env
+    ports:
+      - "8888:8888"
+      - "8000:8000"
+      - "2222:22"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      bash -c "
+        cd /workspace/work &&
+        bash setup.sh &&
+        streamlit run dashboard.py --server.port 8000 --server.address 0.0.0.0 &
+        uvicorn api:app --host 0.0.0.0 --port 8001 &
+        jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='' --NotebookApp.password=''
+      "

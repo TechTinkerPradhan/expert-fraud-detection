@@ -1,0 +1,23 @@
+# Core
+anthropic
+wandb
+pandas
+numpy
+plotly
+
+# Web
+fastapi
+uvicorn[standard]
+streamlit
+
+# ML / Fine-tuning
+# torch          # already in unsloth container
+# unsloth        # already in unsloth container
+trl
+transformers
+datasets
+peft
+accelerate
+
+# Utilities
+jsonlines
